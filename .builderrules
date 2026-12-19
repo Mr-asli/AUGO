@@ -1,0 +1,28 @@
+# AUGO — Builder Rules
+
+## Operating Principles
+- Prefer small, composable changes over large rewrites.
+- Match existing project patterns before introducing new ones.
+- If requirements are unclear, implement the smallest reasonable
+  interpretation and leave a TODO only when necessary.
+
+## TypeScript Rules
+- Strict mode is non-negotiable.
+- No `any` unless documented with a tight scope.
+- Explicit return types on all exported functions.
+- Validate external data at boundaries (API responses, file reads).
+
+## Testing
+- Add or update tests when behavior changes.
+- Tests live in `tests/`, mirroring `src/` structure.
+- Run `npm test` mentally before proposing changes.
+
+## File Conventions
+- One module per file in `src/core/` and `src/tools/`.
+- Tool files export a single tool definition.
+- Register new tools in `src/tools/registry.ts`.
+
+## What to Avoid
+- Placeholder code or "example" stubs.
+- Leaving `TODO` in committed code.
+- Direct commits to `main` branch.
